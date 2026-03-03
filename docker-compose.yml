@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: car-project-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - MONGODB_URI=mongodb+srv://MoazAwad:5KdEaPfrEVyM8n1v@car-project.3w08f21.mongodb.net/Car-Project?retryWrites=true&w=majority&appName=Car-Project
+    networks:
+      - car-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: car-project-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - car-network
+    restart: unless-stopped
+
+networks:
+  car-network:
+    driver: bridge

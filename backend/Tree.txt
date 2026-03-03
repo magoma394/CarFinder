@@ -1,0 +1,20 @@
+car-project/
+├── cmd/
+│   └── server/
+│       └── main.go              # Application entry point
+├── internal/
+│   ├── db/
+│   │   └── db.go               # Database initialization and connection
+│   ├── handlers/
+│   │   ├── cars.go             # Handler functions for car-related endpoints
+│   │   ├── photos.go           # Handler functions for photo-related endpoints
+│   │   └── errors.go           # Error response handling
+│   ├── middleware/
+│   │   └── cors.go             # CORS middleware
+│   ├── models/
+│   │   ├── car.go              # Car-related structs (NewCarModel, UsedCarModel, Car)
+│   │   └── brand.go            # BrandDocument struct
+│   └── utils/
+│       └── helpers.go          # Utility functions (matchesSearchCriteria, parsePriceValue)
+├── go.mod                      # Module definition
+└── go.sum                      # Module dependencies
